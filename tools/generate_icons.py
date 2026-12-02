@@ -50,3 +50,12 @@ for output_size, suffix, is_maskable in [
 ]:
     icon = make_icon(output_size, is_maskable)
     icon.save(ROOT / suffix, optimize=True)
+
+assets_dir = ROOT / "assets"
+assets_dir.mkdir(exist_ok=True)
+make_icon(1024, False).save(assets_dir / "icon-only.png", optimize=True)
+
+splash = Image.new("RGBA", (2732, 2732), "#f3eee5")
+mark = make_icon(1024, False)
+splash.alpha_composite(mark, ((2732 - 1024) // 2, (2732 - 1024) // 2))
+splash.convert("RGB").save(assets_dir / "splash.png", optimize=True)
