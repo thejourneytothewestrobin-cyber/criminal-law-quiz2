@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9f342c">
+  <meta name="description" content="2026刑法必考考点速览与刷题应用">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <title>刑知 · 必考刷题</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-go="home" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">刑</span>
+        <span>
+          <strong>刑知</strong>
+          <small>2026刑法必考</small>
+        </span>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <button class="install-btn" id="installBtn" type="button" hidden>安装 APP</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="screen is-active" id="screen-home" aria-labelledby="homeTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">法考 · 必考专题</span>
+            <h1 id="homeTitle">把高频考点，<br><em>刷进判断里。</em></h1>
+            <p>只收录资料中标注“必考”的考点。短题强化、即时解析、错题回炉。</p>
+            <div class="hero-actions">
+              <button class="primary-btn" type="button" data-start="daily">开始今日 10 题</button>
+              <button class="text-btn" type="button" data-go="topics">查看考点速览 →</button>
+            </div>
+          </div>
+          <div class="progress-orbit" aria-label="题库完成进度">
+            <div class="orbit-ring" id="homeRing">
+              <div class="orbit-core">
+                <strong id="homeAnswered">0</strong>
+                <span>/ <span id="homeTotal">96</span></span>
+                <small>已练习</small>
+              </div>
+            </div>
+            <p id="homeProgressText">从第一题开始建立判断框架</p>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">今日状态</span>
+              <h2>保持手感</h2>
+            </div>
+            <button class="text-btn" type="button" data-go="profile">学习报告 →</button>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card accent">
+              <span>今日完成</span>
+              <strong><span id="todayAnswered">0</span><small> / 10 题</small></strong>
+              <div class="mini-progress"><i id="todayBar"></i></div>
+            </article>
+            <article class="metric-card">
+              <span>累计正确率</span>
+              <strong id="homeAccuracy">--</strong>
+              <p>基于已作答题目</p>
+            </article>
+            <article class="metric-card">
+              <span>待复习</span>
+              <strong><span id="homeWrongCount">0</span><small> 题</small></strong>
+              <button class="inline-link" type="button" data-go="review">进入错题本</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">快速开始</span>
+              <h2>选择你的刷题方式</h2>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" type="button" data-start="random20">
+              <span class="quick-index">01</span>
+              <strong>随机 20 题</strong>
+              <p>总则与分则混合训练</p>
+            </button>
+            <button class="quick-card" type="button" data-start="general">
+              <span class="quick-index">02</span>
+              <strong>刑法总则</strong>
+              <p>犯罪论与刑罚论</p>
+            </button>
+            <button class="quick-card" type="button" data-start="special">
+              <span class="quick-index">03</span>
+              <strong>刑法分则</strong>
+              <p>高频罪名与辨析</p>
+            </button>
+            <button class="quick-card" type="button" data-start="wrong">
+              <span class="quick-index">04</span>
+              <strong>错题回炉</strong>
+              <p>只练曾经做错的题</p>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">核心框架</span>
+              <h2>必考考点地图</h2>
+            </div>
+            <button class="text-btn" type="button" data-go="topics">全部 22 个专题 →</button>
+          </div>
+          <div class="topic-preview" id="homeTopics"></div>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-topics" aria-labelledby="topicsTitle" hidden>
+        <div class="page-heading">
+          <span class="eyebrow">按图索骥</span>
+          <h1 id="topicsTitle">必考考点速览</h1>
+          <p>把每一章压缩成三条判断规则，再进入专项练习。</p>
+        </div>
+        <div class="filter-tabs" id="topicFilters" role="tablist" aria-label="考点分类">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-topic-filter="全部">全部</button>
+          <button type="button" role="tab" aria-selected="false" data-topic-filter="总则">总则</button>
+          <button type="button" role="tab" aria-selected="false" data-topic-filter="分则">分则</button>
+        </div>
+        <div class="topic-list" id="topicList"></div>
+      </section>
+
+      <section class="screen" id="screen-practice" aria-labelledby="practiceTitle" hidden>
+        <div class="page-heading">
+          <span class="eyebrow">专项训练</span>
+          <h1 id="practiceTitle">开始刷题</h1>
+          <p>可按刑法总则、分则或具体考点建立练习组。</p>
+        </div>
+        <div class="practice-layout">
+          <article class="practice-panel">
+            <span class="panel-number">A</span>
+            <h2>快速模式</h2>
+            <div class="mode-list">
+              <button type="button" data-start="daily"><span>今日 10 题</span><small>每天固定节奏</small></button>
+              <button type="button" data-start="random20"><span>随机 20 题</span><small>混合检验</small></button>
+              <button type="button" data-start="wrong"><span>错题重练</span><small>优先补短板</small></button>
+              <button type="button" data-start="bookmarks"><span>收藏题单</span><small>回看重点</small></button>
+            </div>
+          </article>
+          <article class="practice-panel">
+            <span class="panel-number">B</span>
+            <h2>自选范围</h2>
+            <label class="field">
+              <span>刑法板块</span>
+              <select id="domainSelect">
+                <option value="全部">全部板块</option>
+                <option value="总则">刑法总则</option>
+                <option value="分则">刑法分则</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>具体考点</span>
+              <select id="topicSelect">
+                <option value="全部">全部必考考点</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>练习数量</span>
+              <select id="countSelect">
+                <option value="10">10 题</option>
+                <option value="20" selected>20 题</option>
+                <option value="30">30 题</option>
+                <option value="999">该范围全部</option>
+              </select>
+            </label>
+            <button class="primary-btn full-btn" id="customStartBtn" type="button">生成练习</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-quiz" aria-labelledby="quizStem" hidden>
+        <div class="quiz-wrap">
+          <div class="quiz-topline">
+            <button class="back-btn" id="quitQuizBtn" type="button">← 退出</button>
+            <span id="quizProgressLabel">1 / 10</span>
+            <button class="bookmark-btn" id="bookmarkCurrentBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><i id="quizProgressBar"></i></div>
+
+          <div id="quizCard">
+            <div class="quiz-meta">
+              <span id="quizTopic">考点</span>
+              <span id="quizType">单选</span>
+            </div>
+            <h1 id="quizStem">正在加载题目</h1>
+            <div class="option-list" id="optionList"></div>
+            <div class="feedback" id="feedback" hidden>
+              <div class="feedback-title" id="feedbackTitle"></div>
+              <p id="feedbackExplanation"></p>
+              <div class="memory-key"><span>判断抓手</span><strong id="feedbackKey"></strong></div>
+            </div>
+            <button class="primary-btn next-btn" id="nextQuestionBtn" type="button" hidden>下一题 →</button>
+          </div>
+
+          <div class="quiz-result" id="quizResult" hidden>
+            <span class="result-kicker">本组完成</span>
+            <h1 id="resultScore">0 / 0</h1>
+            <p id="resultSummary">练习完成，继续保持。</p>
+            <div class="result-stats">
+              <div><span>正确率</span><strong id="resultAccuracy">--</strong></div>
+              <div><span>错题</span><strong id="resultWrong">0</strong></div>
+              <div><span>新收录</span><strong id="resultBookmarked">0</strong></div>
+            </div>
+            <div class="result-actions">
+              <button class="primary-btn" id="restartQuizBtn" type="button">再练一组</button>
+              <button class="secondary-btn" id="reviewWrongNowBtn" type="button">立即回炉错题</button>
+              <button class="text-btn" type="button" data-go="home">返回首页</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-review" aria-labelledby="reviewTitle" hidden>
+        <div class="page-heading">
+          <span class="eyebrow">反复回炉</span>
+          <h1 id="reviewTitle">错题与收藏</h1>
+          <p>错题保留最近一次答题状态，答对后会从当前错题列表移出。</p>
+        </div>
+        <div class="review-summary">
+          <article>
+            <span>当前错题</span>
+            <strong id="wrongTotal">0</strong>
+            <button class="primary-btn" type="button" data-start="wrong">开始错题重练</button>
+          </article>
+          <article>
+            <span>已收藏</span>
+            <strong id="bookmarkTotal">0</strong>
+            <button class="secondary-btn" type="button" data-start="bookmarks">练习收藏题</button>
+          </article>
+        </div>
+        <div class="filter-tabs compact" id="reviewTabs">
+          <button class="is-active" type="button" data-review-tab="wrong">错题本</button>
+          <button type="button" data-review-tab="bookmarks">收藏夹</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </section>
+
+      <section class="screen" id="screen-profile" aria-labelledby="profileTitle" hidden>
+        <div class="page-heading">
+          <span class="eyebrow">学习报告</span>
+          <h1 id="profileTitle">你的复习仪表盘</h1>
+          <p>进度保存在本机浏览器，无需登录。</p>
+        </div>
+        <div class="profile-hero">
+          <div class="profile-seal" aria-hidden="true">刑</div>
+          <div>
+            <span>累计作答</span>
+            <strong><span id="profileTotal">0</span> 题</strong>
+            <p id="profileAdvice">建议先从任意 10 题开始。</p>
+          </div>
+        </div>
+        <div class="report-grid">
+          <article class="report-card">
+            <span>总体正确率</span>
+            <strong id="profileAccuracy">--</strong>
+            <div class="mini-progress"><i id="profileAccuracyBar"></i></div>
+          </article>
+          <article class="report-card">
+            <span>连续学习</span>
+            <strong><span id="studyDays">0</span><small> 天</small></strong>
+            <p>以有作答的日期计</p>
+          </article>
+          <article class="report-card">
+            <span>题库覆盖</span>
+            <strong><span id="coverageCount">0</span><small> / 96</small></strong>
+            <div class="mini-progress"><i id="coverageBar"></i></div>
+          </article>
+        </div>
+        <section class="domain-report">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">分板块</span>
+              <h2>掌握概况</h2>
+            </div>
+          </div>
+          <div id="domainBars"></div>
+        </section>
+        <section class="profile-tools">
+          <div>
+            <h2>学习数据</h2>
+            <p>清除后，作答记录、错题和收藏会从当前设备移除。</p>
+          </div>
+          <button class="danger-btn" id="resetDataBtn" type="button">清除学习数据</button>
+        </section>
+        <p class="source-note">内容依据《2026年刑法推背速记》中标为“必考”的板块整理。法律及司法解释如有更新，应以最新规定为准。</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="is-active" type="button" data-go="home"><span aria-hidden="true">⌂</span><small>首页</small></button>
+      <button type="button" data-go="topics"><span aria-hidden="true">卷</span><small>考点</small></button>
+      <button class="nav-main" type="button" data-go="practice"><span aria-hidden="true">＋</span><small>刷题</small></button>
+      <button type="button" data-go="review"><span aria-hidden="true">复</span><small>复习</small></button>
+      <button type="button" data-go="profile"><span aria-hidden="true">我</span><small>我的</small></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./questions.js?v=2"></script>
+  <script src="./app.js?v=4"></script>
+</body>
+</html>
